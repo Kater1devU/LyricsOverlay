@@ -1,0 +1,63 @@
+/* Kiểu dáng cửa sổ trình phát (F5).
+   Chọn widget theo objectName: #tên_widget { ... } */
+
+QWidget#PlayerRoot { background: #20202c; }          /* màu nền khi tắt DYNAMIC_BACKGROUND trong player.py */
+QWidget { font-family: "Segoe UI", "Inter", sans-serif; }
+QLabel  { color: #f6f6fa; background: transparent; }
+
+/* ảnh bìa (ô vuông bên trái) */
+QLabel#cover  { background: rgba(255,255,255,18); border-radius: 18px; font-size: 90px; color: rgba(255,255,255,70); }
+QLabel#title  { font-size: 26px; font-weight: 700; }
+QLabel#artist { font-size: 15px; color: rgba(255,255,255,165); }
+QLabel#msg    { font-size: 12px; color: #ffd479; }
+
+/* thời gian dưới thanh tua */
+QLabel#time_total, QPushButton#time_current {
+    font-size: 12px; color: rgba(255,255,255,150);
+    background: transparent; border: none; padding: 2px 0;
+}
+QPushButton#time_current:hover    { color: #ffffff; }
+QPushButton#time_current:disabled { color: rgba(255,255,255,70); }
+
+/* các nút tròn */
+QPushButton { background: transparent; border: none; border-radius: 22px; }
+QPushButton:hover    { background: rgba(255,255,255,30); }
+QPushButton:pressed  { background: rgba(255,255,255,55); }
+QPushButton:disabled { background: transparent; }
+QPushButton#btn_repeat, QPushButton#btn_mute { border-radius: 18px; }
+
+/* nút phát / tạm dừng: nền màu nhấn */
+QPushButton#btn_play { background: #00f7f7f7; border-radius: 32px; }
+QPushButton#btn_play:hover    { background: #9b73ff; }
+QPushButton#btn_play:pressed  { background: #7a49f0; }
+QPushButton#btn_play:disabled { background: rgba(255,255,255,40); }
+
+/* thanh tua và âm lượng (không dùng QSlider:hover::handle, Qt sẽ vẽ cả thanh thành dải dày) */
+QSlider { min-height: 20px; }
+QSlider::groove:horizontal   { height: 4px; background: rgba(255,255,255,45); border-radius: 2px; }
+QSlider::sub-page:horizontal { background: #f6f6fa; border-radius: 2px; }
+QSlider::handle:horizontal   { width: 12px; height: 12px; margin: -4px 0; background: #ffffff; border-radius: 6px; }
+QSlider::sub-page:horizontal:disabled { background: rgba(255,255,255,70); }
+QSlider::handle:horizontal:disabled   { background: rgba(255,255,255,90); }
+
+/* danh sách lời: dòng đang hát là dòng được chọn (:selected).
+   QSS chỉ đổi được màu và nền từng dòng, cỡ chữ chung đặt ở QListWidget { font-size }.
+   Dòng đang hát to / đậm hơn thì chỉnh CURRENT_LINE_SCALE và CURRENT_LINE_BOLD trong player.py. */
+QListWidget { background: rgba(0,0,0,70); border-radius: 14px; outline: 0; padding: 8px; font-size: 20px; }
+QListWidget::item          { color: rgba(255,255,255,125); padding: 7px 10px; border-radius: 8px; }
+QListWidget::item:hover    { color: rgba(255,255,255,210); background: rgba(255,255,255,14); }
+QListWidget::item:selected { color: #ffffff; background: transparent; }
+QScrollBar:vertical { width: 8px; background: transparent; margin: 8px 2px; }
+QScrollBar::handle:vertical { background: rgba(255,255,255,60); border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+QToolTip { background: #1c1c26; color: #f6f6fa; border: 1px solid #3a3a4a; padding: 4px 6px; }
+QSlider#seek {
+    max-width: 350px;
+}
+QSlider#vol {
+    max-width: 250px;
+}
+QWidget#PlayerRoot {
+    background: transparent;
+}
